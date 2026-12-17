@@ -56,6 +56,7 @@ function renderCaptcha() {
   if (!el || !(window as any).turnstile || !sitekey) return
   activeWidgetId = (window as any).turnstile.render(el, {
     sitekey,
+    size: el.clientWidth < 300 ? 'compact' : 'normal',
     callback: (token: string) => {
       captchaToken.value = token
     },
@@ -94,6 +95,7 @@ watch(captchaEnabled, async (enabled) => {
 })
 
 async function onSubmit() {
+  if (loading.value) return
   if (!form.value.username || !form.value.password) {
     ElMessage.warning('Please enter your username and password')
     return
@@ -117,50 +119,122 @@ async function onSubmit() {
 </script>
 
 <template>
-  <div class="login-wrapper">
-    <el-card class="login-card">
-      <h1 class="login-title">{{ app.siteName }}</h1>
-      <el-form @submit.prevent="onSubmit" label-position="top">
-        <el-form-item label="Username">
-          <el-input v-model="form.username" placeholder="admin" autocomplete="username" />
-        </el-form-item>
-        <el-form-item label="Password">
-          <el-input
-            v-model="form.password"
-            type="password"
-            show-password
-            placeholder="••••••••"
-            autocomplete="current-password"
-            @keyup.enter="onSubmit"
-          />
-        </el-form-item>
-        <div v-if="captchaEnabled" ref="captchaEl" class="captcha-box"></div>
-        <el-button type="primary" :loading="loading" style="width: 100%" @click="onSubmit">
-          Sign in
-        </el-button>
-      </el-form>
-    </el-card>
-  </div>
+  <main class="auth-page">
+    <header class="wordmark">
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      {{ app.siteName }}
+    </header>
+    <div class="auth-grid">
+      <div class="island" aria-hidden="true">{{ app.siteName }}</div>
+      <section class="panel">
+        <h1>Admin sign in</h1>
+        <p>Sign in to manage {{ app.siteName }}.</p>
+
+        <el-form @submit.prevent="onSubmit" label-position="top">
+          <el-form-item label="Username">
+            <el-input v-model="form.username" prefix-icon="User" autofocus placeholder="Enter your username" autocomplete="username" />
+          </el-form-item>
+          <el-form-item label="Password">
+            <el-input
+              v-model="form.password"
+              prefix-icon="Lock" type="password"
+              show-password
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+          </el-form-item>
+          <div v-if="captchaEnabled" ref="captchaEl" class="captcha-box"></div>
+          <el-button type="primary" :loading="loading" native-type="submit">
+            Sign in <el-icon><Right /></el-icon>
+          </el-button>
+        </el-form>
+      </section>
+    </div>
+  </main>
 </template>
 
 <style scoped>
-.login-wrapper {
+.auth-page {
+  --island-background:
+    repeating-radial-gradient(ellipse at 115% 120%, transparent 0 15px, #ffffff38 16px 17px, transparent 18px 23px),
+    var(--sea-gradient);
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.wordmark {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background: #f5f7fa;
+  gap: 10px;
+  padding: 14px 3.6%;
+  font-size: 21px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--el-border-color-light);
 }
-.login-card {
-  width: 360px;
+.auth-grid {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: 46% 54%;
 }
-.login-title {
-  text-align: center;
-  margin: 0 0 1.5rem;
-  font-size: 1.5rem;
+.island {
+  display: flex;
+  align-items: center;
+  padding: 0 16%;
+  background: var(--island-background);
+  color: white;
+  font-size: clamp(48px, 5.5vw, 90px);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
 }
-.captcha-box {
-  margin-bottom: 18px;
-  min-height: 10px;
+.panel {
+  width: min(390px, 82%);
+  min-width: 0;
+  margin: auto;
+  padding: 40px 0;
+}
+h1 {
+  font-size: clamp(30px, 3vw, 38px);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+p {
+  margin: 10px 0 32px;
+  color: #607181;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.panel :deep(.el-form-item) { margin-bottom: 20px; }
+.panel :deep(.el-form-item__label) { font-weight: 550; color: #263c49; }
+.panel :deep(.el-input__wrapper) { min-height: 46px; padding-inline: 14px; background: var(--el-fill-color-light); }
+.panel :deep(.el-input__prefix) { font-size: 18px; color: #708593; }
+.panel :deep(.el-input__inner) { font-size: 16px; }
+.panel .el-button {
+  width: 100%;
+  height: 48px;
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 6px;
+}
+.panel .el-button .el-icon { margin-left: 10px; }
+.captcha-box { margin-bottom: 18px; }
+@media (max-width: 760px) {
+  .wordmark { padding: 12px 18px; }
+  .auth-grid {
+    display: flex;
+    padding: 20px 12px;
+    background: var(--island-background);
+  }
+  .island { display: none; }
+  .panel {
+    background: white;
+    width: min(100%, 420px);
+    box-sizing: border-box;
+    border-radius: 14px;
+    padding: 28px clamp(14px, 5vw, 26px);
+  }
+  p { margin-bottom: 22px; }
 }
 </style>

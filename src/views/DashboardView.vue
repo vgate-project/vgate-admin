@@ -141,96 +141,65 @@ onMounted(async () => {
   <div v-loading="loading">
     <h2 style="margin: 0 0 16px">Dashboard</h2>
     <el-row :gutter="16">
-      <el-col :span="6">
-        <el-card shadow="hover" class="stat-card" @click="router.push('/nodes')">
-          <div class="stat-title">Nodes</div>
-          <div class="stat-value">{{ nodeCount }}</div>
-          <div class="stat-sub">{{ onlineCount }} online</div>
-        </el-card>
+      <el-col :xs="12" :lg="6">
+        <router-link class="stat-link" to="/nodes">
+          <el-card shadow="hover" class="stat-card">
+            <div class="stat-title"><el-icon><Connection /></el-icon>Nodes</div>
+            <div class="stat-value">{{ nodeCount }}</div>
+            <div class="stat-sub">{{ onlineCount }} online</div>
+          </el-card>
+        </router-link>
       </el-col>
-      <el-col :span="6">
-        <el-card shadow="hover" class="stat-card" @click="router.push('/users')">
-          <div class="stat-title">Active Users (24h)</div>
-          <div class="stat-value">
-            {{ onlineUsers24h }}
-            <TrendBadge :curr="onlineUsers24h" :prev="onlineUsers24hPrev" />
-          </div>
-          <div class="stat-sub">Total: {{ userCount }} · New today: {{ newUsersToday }}</div>
-        </el-card>
+      <el-col :xs="12" :lg="6">
+        <router-link class="stat-link" to="/users">
+          <el-card shadow="hover" class="stat-card">
+            <div class="stat-title"><el-icon><User /></el-icon>Active Users (24h)</div>
+            <div class="stat-value">
+              {{ onlineUsers24h }}
+              <TrendBadge :curr="onlineUsers24h" :prev="onlineUsers24hPrev" />
+            </div>
+            <div class="stat-sub">Total: {{ userCount }} · New today: {{ newUsersToday }}</div>
+          </el-card>
+        </router-link>
       </el-col>
-      <el-col :span="6">
-        <el-card shadow="hover" class="stat-card" @click="router.push('/traffic')">
-          <div class="stat-title">Traffic (24h)</div>
-          <div class="stat-value">
-            {{ formatBytes(up24h + down24h) }}
-          </div>
-          <div class="stat-sub traffic-sub">
-            <span>
-              ↑ {{ formatBytes(up24h) }}
-              <TrendBadge :curr="up24h" :prev="up24hPrev" compact />
-            </span>
-            <span class="traffic-sep"></span>
-            <span>
-              ↓ {{ formatBytes(down24h) }}
-              <TrendBadge :curr="down24h" :prev="down24hPrev" compact />
-            </span>
-          </div>
-        </el-card>
+      <el-col :xs="12" :lg="6">
+        <router-link class="stat-link" to="/traffic">
+          <el-card shadow="hover" class="stat-card">
+            <div class="stat-title"><el-icon><DataLine /></el-icon>Traffic (24h)</div>
+            <div class="stat-value">
+              {{ formatBytes(up24h + down24h) }}
+            </div>
+            <div class="stat-sub traffic-sub">
+              <span>
+                ↑ {{ formatBytes(up24h) }}
+                <TrendBadge :curr="up24h" :prev="up24hPrev" compact />
+              </span>
+              <span class="traffic-sep"></span>
+              <span>
+                ↓ {{ formatBytes(down24h) }}
+                <TrendBadge :curr="down24h" :prev="down24hPrev" compact />
+              </span>
+            </div>
+          </el-card>
+        </router-link>
       </el-col>
-      <el-col :span="6">
-        <el-card shadow="hover" class="stat-card" @click="router.push('/orders')">
-          <div class="stat-title">Orders Paid (24h)</div>
-          <div class="stat-value">
-            {{ orderCount24h }}
-            <TrendBadge :curr="orderCount24h" :prev="orderCount24hPrev" />
-          </div>
-          <div class="stat-sub">
-            {{ formatPrice(orderAmount24h) }} · {{ orderPendingCount }} pending
-          </div>
-        </el-card>
-      </el-col>
-    </el-row>
-    <el-row :gutter="16" class="health-row">
-      <el-col :span="6">
-        <el-card shadow="hover" class="stat-card" @click="router.push('/users')">
-          <div class="stat-title">New Users (Today)</div>
-          <div class="stat-value">
-            {{ newUsersToday }}
-            <TrendBadge :curr="newUsersToday" :prev="newUsersYesterday" />
-          </div>
-          <div class="stat-sub">Registered since midnight</div>
-        </el-card>
-      </el-col>
-      <el-col :span="6">
-        <el-card shadow="hover" class="stat-card" @click="router.push('/users')">
-          <div class="stat-title">Expiring (≤7d)</div>
-          <div class="stat-value" :class="{ warn: expiringUsers7d > 0 }">
-            {{ expiringUsers7d }}
-          </div>
-          <div class="stat-sub">Subscriptions ending soon</div>
-        </el-card>
-      </el-col>
-      <el-col :span="6">
-        <el-card shadow="hover" class="stat-card" @click="router.push('/users')">
-          <div class="stat-title">Quota Exhausted</div>
-          <div class="stat-value" :class="{ warn: quotaExhaustedUsers > 0 }">
-            {{ quotaExhaustedUsers }}
-          </div>
-          <div class="stat-sub">Out of traffic allowance</div>
-        </el-card>
-      </el-col>
-      <el-col :span="6">
-        <el-card shadow="hover" class="stat-card" @click="router.push('/users')">
-          <div class="stat-title">Unverified</div>
-          <div class="stat-value" :class="{ warn: unverifiedUsers > 0 }">
-            {{ unverifiedUsers }}
-          </div>
-          <div class="stat-sub">Emails not verified</div>
-        </el-card>
+      <el-col :xs="12" :lg="6">
+        <router-link class="stat-link" to="/orders">
+          <el-card shadow="hover" class="stat-card">
+            <div class="stat-title"><el-icon><Tickets /></el-icon>Orders Paid (24h)</div>
+            <div class="stat-value">
+              {{ orderCount24h }}
+              <TrendBadge :curr="orderCount24h" :prev="orderCount24hPrev" />
+            </div>
+            <div class="stat-sub">
+              {{ formatPrice(orderAmount24h) }} · {{ orderPendingCount }} pending
+            </div>
+          </el-card>
+        </router-link>
       </el-col>
     </el-row>
     <el-row :gutter="16" class="bottom-row">
-      <el-col :span="12">
+      <el-col :xs="24" :lg="12">
         <el-card shadow="never" class="chart-card">
           <div class="chart-filter">
             <el-select
@@ -239,7 +208,7 @@ onMounted(async () => {
               filterable
               placeholder="All nodes"
               size="small"
-              style="width: 260px"
+              style="width: min(260px, 100%)"
               @change="loadOverview"
             >
               <el-option v-for="n in nodes" :key="n.id" :label="nodeLabel(n.id)" :value="n.id" />
@@ -248,7 +217,7 @@ onMounted(async () => {
           <TrafficBarChart :data="series" />
         </el-card>
       </el-col>
-      <el-col :span="12">
+      <el-col :xs="24" :lg="12">
         <el-card shadow="never" class="node-card">
           <div class="chart-header">
             <span class="chart-title">Node Status</span>
@@ -321,33 +290,87 @@ onMounted(async () => {
         </el-card>
       </el-col>
     </el-row>
+    <el-row :gutter="16" class="health-row">
+      <el-col :xs="12" :lg="6">
+        <router-link class="stat-link" to="/users">
+          <el-card shadow="hover" class="stat-card">
+            <div class="stat-title"><el-icon><Plus /></el-icon>New Users (Today)</div>
+            <div class="stat-value">
+              {{ newUsersToday }}
+              <TrendBadge :curr="newUsersToday" :prev="newUsersYesterday" />
+            </div>
+            <div class="stat-sub">Registered since midnight</div>
+          </el-card>
+        </router-link>
+      </el-col>
+      <el-col :xs="12" :lg="6">
+        <router-link class="stat-link" to="/users">
+          <el-card shadow="hover" class="stat-card">
+            <div class="stat-title"><el-icon><Clock /></el-icon>Expiring (≤7d)</div>
+            <div class="stat-value" :class="{ warn: expiringUsers7d > 0 }">
+              {{ expiringUsers7d }}
+            </div>
+            <div class="stat-sub">Subscriptions ending soon</div>
+          </el-card>
+        </router-link>
+      </el-col>
+      <el-col :xs="12" :lg="6">
+        <router-link class="stat-link" to="/users">
+          <el-card shadow="hover" class="stat-card">
+            <div class="stat-title"><el-icon><Warning /></el-icon>Quota Exhausted</div>
+            <div class="stat-value" :class="{ warn: quotaExhaustedUsers > 0 }">
+              {{ quotaExhaustedUsers }}
+            </div>
+            <div class="stat-sub">Out of traffic allowance</div>
+          </el-card>
+        </router-link>
+      </el-col>
+      <el-col :xs="12" :lg="6">
+        <router-link class="stat-link" to="/users">
+          <el-card shadow="hover" class="stat-card">
+            <div class="stat-title"><el-icon><Message /></el-icon>Unverified</div>
+            <div class="stat-value" :class="{ warn: unverifiedUsers > 0 }">
+              {{ unverifiedUsers }}
+            </div>
+            <div class="stat-sub">Emails not verified</div>
+          </el-card>
+        </router-link>
+      </el-col>
+    </el-row>
   </div>
 </template>
 
 <style scoped>
 .stat-card {
+  width: 100%;
+  box-sizing: border-box;
   height: 100%;
 }
 .stat-card :deep(.el-card__body) {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  box-sizing: border-box;
   height: 100%;
 }
 .stat-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
   font-size: 12px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
   margin-bottom: 4px;
 }
 .stat-value {
   font-size: 28px;
   font-weight: 600;
-  color: #303133;
+  color: var(--el-text-color-primary);
   line-height: 1.2;
 }
 .stat-sub {
   font-size: 12px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
   margin-top: 4px;
   min-height: 18px;
 }
@@ -385,7 +408,7 @@ onMounted(async () => {
 }
 .node-count {
   font-size: 12px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
 }
 /* Keep the dashboard's Node Status tabs compact so the table sits high in
    the card. Default el-tabs brings a 16px top margin we don't want here. */
@@ -397,11 +420,11 @@ onMounted(async () => {
 }
 .node-name {
   font-weight: 500;
-  color: #303133;
+  color: var(--el-text-color-primary);
 }
 .node-addr {
   font-size: 12px;
-  color: #909399;
+  color: var(--el-text-color-secondary);
 }
 .chart-header {
   display: flex;
@@ -412,9 +435,9 @@ onMounted(async () => {
 .chart-title {
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--el-text-color-primary);
 }
-.el-card:hover {
+.stat-card:hover {
   cursor: pointer;
 }
 .health-row {
@@ -427,7 +450,7 @@ onMounted(async () => {
   vertical-align: middle;
 }
 .trend.up {
-  color: #67c23a;
+  color: #087e70;
 }
 .trend.down {
   color: #f56c6c;
@@ -441,5 +464,23 @@ onMounted(async () => {
 }
 .stat-value.warn {
   color: #e6a23c;
+}
+.el-row { row-gap: 16px; }
+.traffic-sub { flex-wrap: wrap; }
+.stat-value { overflow-wrap: anywhere; }
+.stat-title .el-icon { color: var(--el-color-primary); font-size: 17px; }
+.stat-link {
+  display: block;
+  height: 100%;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 14px;
+}
+.stat-link:hover .el-card { border-color: var(--el-color-primary-light-5); }
+@media (max-width: 540px) {
+  .stat-value { font-size: 21px; }
+  .traffic-sep { display: none; }
+  .stat-card :deep(.el-card__body) { justify-content: flex-start; }
 }
 </style>
