@@ -8,6 +8,25 @@ manager's REST API under `/api/v1`.
 The **System Config → Payment** page configures the gateways (**Alipay, WeChat Pay, Stripe,
 PayPal, Apple (App Store IAP)**) used when operators or users create paid orders.
 
+## Dashboard
+
+Sign in at `/login` with your **admin username and password**. The console opens
+`/dashboard`. Select a summary card to open Nodes, Users, Traffic or Orders.
+
+- Use **All nodes** to select an entry point. The filter changes the 24-hour traffic
+  card and hourly chart. User, order and node counts still cover the whole service.
+- Check **Node Status → Real** for reporting servers. Switch to **Virtual** to
+  inspect child entries. Only real nodes count toward the Nodes total.
+- Review expiring subscriptions, exhausted quotas and unverified accounts below the chart.
+
+![Dashboard with sample data](docs/dashboard.jpeg)
+
+Hover over an hourly bar or focus the chart and use **← / →** to read upload and
+download values. On narrow screens, open the menu at the top left. The top right
+shows the signed-in account and the sign-out button.
+
+[Sign-in and dashboard guide](https://vgate-project.github.io/components/admin-console)
+
 ## Tech stack
 
 - [Vue 3](https://vuejs.org/) (Composition API, `<script setup>`)
@@ -29,7 +48,7 @@ PayPal, Apple (App Store IAP)**) used when operators or users create paid orders
 
 ```bash
 # install dependencies
-npm install
+npm ci
 
 # start the dev server (http://localhost:5173)
 npm run dev
@@ -53,7 +72,7 @@ to the backend without CORS issues during local development.
 ## What you can do
 
 - **Dashboard**: the landing page with stat cards, day-over-day trends, a 24-hour traffic chart,
-  node status (Real / Virtual tabs), and health lists (expiring plans, quota-exhausted and
+  node status (Real / Virtual tabs), and health indicators (expiring plans, quota-exhausted and
   unverified users). Node counts cover real nodes only — virtual children never poll.
 - **Nodes**: create/edit proxy nodes, set their listen port, transport (`tcp`/`ws`/`xhttp`),
   TLS/Reality security, VLESS v2 AEAD (decryption) settings, and per-node speed limits — all
@@ -125,7 +144,7 @@ window.__ENV__ = { API_BASE_URL: '' }   // ''  → relative /api/v1 (reverse-pro
 ## Deployment
 
 1. `npm run build` produces a static `dist/` directory.
-2. Serve `dist/` with any static file server (Nginx, Caddy, etc.).
+2. Serve `dist/` at the site root. Route unknown page paths such as `/login` to `index.html` and keep API requests separate.
 3. Edit `dist/env.js` to point `API_BASE_URL` at your manager backend.
 4. (Recommended) Put a reverse proxy in front so `/api` is forwarded to the manager —
    then `API_BASE_URL` can stay empty and no CORS configuration is needed.
