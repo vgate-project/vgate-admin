@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePolling } from '@/composables/usePolling'
 import { reactive, ref, onMounted, onUnmounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiAuth } from '@/api/auth'
@@ -59,42 +60,26 @@ const tg = reactive({
   unbinding: false,
 })
 
-let pollTimer: ReturnType<typeof setInterval> | null = null
-let pollAttempts = 0
-
-function stopPolling() {
-  if (pollTimer !== null) {
-    clearInterval(pollTimer)
-    pollTimer = null
-  }
-}
-
+const { start, stop: stopPolling } = usePolling(3000)
 function startPolling() {
-  stopPolling()
-  pollAttempts = 0
-  pollTimer = setInterval(async () => {
-    pollAttempts++
-    try {
-      const { data } = await apiTelegram.selfStatus()
-      if (data.bound) {
-        tg.bound = true
-        tg.pending = false
-        tg.code = ''
-        tg.deepLink = ''
-        tg.tgLink = ''
-        stopPolling()
-      }
-    } catch {
-      // Ignore transient errors; the bot may still be confirming.
-    }
-    if (pollAttempts >= 40) {
+  start(async signal => {
+    const { data } = await apiTelegram.selfStatus(signal)
+    if (signal.aborted) return
+    if (data.bound) {
+      tg.bound = true
+      tg.pending = false
+      tg.code = ''
+      tg.deepLink = ''
+      tg.tgLink = ''
       stopPolling()
-      if (!tg.bound) {
-        tg.pending = false
-        ElMessage.warning('Telegram bind not confirmed yet. Send /astart in Telegram, then refresh.')
-      }
     }
-  }, 3000)
+  }, {
+    timeout: 120000,
+    onTimeout() {
+      tg.pending = false
+      ElMessage.warning('Telegram bind not confirmed yet. Send /astart in Telegram, then refresh.')
+    },
+  })
 }
 
 async function loadStatus() {

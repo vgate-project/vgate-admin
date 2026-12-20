@@ -6,12 +6,12 @@ import type { Ticket, TicketDetail, Page, TicketStatus, TicketPriority } from '@
 export const apiTickets = {
   list: (params: { status?: TicketStatus; q?: string; page?: number; page_size?: number }) =>
     http.get<Page<Ticket>>('/admin/tickets', { params }),
-  get: (id: string) => http.get<TicketDetail>(`/admin/tickets/${id}`),
+  get: (id: string, signal?: AbortSignal) => http.get<TicketDetail>(`/admin/tickets/${id}`, { signal }),
   reply: (id: string, content: string) =>
     http.post<Ticket>(`/admin/tickets/${id}/messages`, { content }),
   setStatus: (id: string, status: TicketStatus) =>
     http.put<Ticket>(`/admin/tickets/${id}/status`, { status }),
-  unread: () => http.get<{ count: number }>('/admin/tickets/unread'),
+  unread: (signal?: AbortSignal) => http.get<{ count: number }>('/admin/tickets/unread', { signal }),
 }
 
 export type { TicketPriority }

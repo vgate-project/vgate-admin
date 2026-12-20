@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePolling } from '@/composables/usePolling'
 import { computed, onMounted, onBeforeUnmount, ref } from 'vue'
 import { ElAside, ElDrawer } from 'element-plus'
 import { useRoute, useRouter } from 'vue-router'
@@ -31,19 +32,10 @@ const router = useRouter()
 
 // Poll the unread-ticket count on a fixed interval instead of re-fetching on
 // every navigation (router.afterEach), which fired a request per route change.
-const unreadTimer = ref<number | null>(null)
-
+const unreadPoll = usePolling(60000)
 onMounted(() => {
   app.loadSiteName()
-  ticket.refresh()
-  unreadTimer.value = window.setInterval(() => ticket.refresh(), 60_000)
-})
-
-onBeforeUnmount(() => {
-  if (unreadTimer.value !== null) {
-    clearInterval(unreadTimer.value)
-    unreadTimer.value = null
-  }
+  unreadPoll.start(signal => ticket.refresh(signal), { immediate: true })
 })
 
 function onLogout() {

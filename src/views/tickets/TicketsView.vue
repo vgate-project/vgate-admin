@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePolling } from '@/composables/usePolling'
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiTickets } from '@/api/tickets'
@@ -28,33 +29,16 @@ const sending = ref(false)
 // refresh. Only the conversation is re-fetched; the list is refreshed on
 // reply/status changes by the action handlers.
 const POLL_INTERVAL_MS = 5000
-let pollTimer: ReturnType<typeof setInterval> | null = null
-
+const { start, stop: stopPolling } = usePolling(POLL_INTERVAL_MS)
 function startPolling() {
-  stopPolling()
-  pollTimer = setInterval(() => {
-    if (activeTicket.value && !detailLoading.value && !sending.value) {
-      void refreshTicket()
-    }
-  }, POLL_INTERVAL_MS)
-}
-
-function stopPolling() {
-  if (pollTimer !== null) {
-    clearInterval(pollTimer)
-    pollTimer = null
-  }
-}
-
-async function refreshTicket() {
-  if (!activeTicket.value) return
-  try {
-    const { data } = await apiTickets.get(activeTicket.value.id)
+  start(async signal => {
+    const id = activeTicket.value?.id
+    if (!id || detailLoading.value || sending.value) return
+    const { data } = await apiTickets.get(id, signal)
+    if (signal.aborted || activeTicket.value?.id !== id || sending.value) return
     activeTicket.value = data.ticket
     messages.value = data.messages
-  } catch {
-    // Keep the current view on a transient error; polling will retry.
-  }
+  })
 }
 
 const priorityMeta: Record<TicketPriority, { type?: 'info' | 'warning' | 'danger'; label: string }> = {

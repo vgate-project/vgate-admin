@@ -8,11 +8,13 @@ export const useTicketStore = defineStore('ticket', {
     unreadCount: 0 as number,
   }),
   actions: {
-    async refresh() {
+    async refresh(signal?: AbortSignal) {
       try {
-        const { data } = await apiTickets.unread()
+        const { data } = await apiTickets.unread(signal)
+        if (signal?.aborted) return
         this.unreadCount = data.count
-      } catch {
+      } catch (error) {
+        if (signal) throw error
         /* non-fatal: a transient failure must not break the app shell */
       }
     },

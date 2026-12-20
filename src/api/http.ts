@@ -46,6 +46,7 @@ http.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 http.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
+    if (error.code === 'ERR_CANCELED') return Promise.reject(error)
     const status = error.response?.status
     const config = error.config as (InternalAxiosRequestConfig & { _retried?: boolean }) | undefined
     const url = config?.url ?? ''

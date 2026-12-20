@@ -261,7 +261,7 @@ function formatMultiplier(m: number): string {
         <el-col :xs="12" :sm="6">
           <div class="stat">
             <el-tooltip
-              content="Bytes charged against quotas (raw usage × each node's multiplier)"
+              content="Charges are summed per report. The table shows the last multiplier for each hour."
               placement="top"
             >
               <div class="stat-label">Billed total</div>
@@ -314,7 +314,7 @@ function formatMultiplier(m: number): string {
             <el-table-column label="Download" min-width="110">
               <template #default="{ row }">{{ formatBytes(row.down_total) }}</template>
             </el-table-column>
-            <el-table-column label="Multiplier" min-width="100">
+            <el-table-column label="Last multiplier" min-width="135">
               <template #default="{ row }">{{ formatMultiplier(row.multiplier) }}</template>
             </el-table-column>
             <el-table-column label="Billed Upload" min-width="120">

@@ -23,7 +23,7 @@ export interface TelegramStatus {
 export const apiTelegram = {
   broadcast: (b: TelegramBroadcastRequest) =>
     http.post<TelegramBroadcastResult>('/admin/telegram/broadcast', b),
-  selfStatus: () => http.get<TelegramStatus>('/admin/me/telegram/status'),
+  selfStatus: (signal?: AbortSignal) => http.get<TelegramStatus>('/admin/me/telegram/status', { signal }),
   selfBind: () => http.post<{ code: string; deep_link: string; tg_link: string }>('/admin/me/telegram/bind'),
   selfUnbind: () => http.post<{ message: string }>('/admin/me/telegram/unbind'),
 }
