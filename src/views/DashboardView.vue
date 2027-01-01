@@ -3,7 +3,7 @@ import { ref, computed, onMounted, defineComponent, h } from 'vue'
 import { apiStats } from '@/api/stats'
 import { useReferenceStore } from '@/stores/reference'
 import { formatBytes, formatPrice, formatRelative } from '@/utils/format'
-import type { HourlyStat } from '@/types/api'
+import type { HourlyStat } from '@/types'
 import router from "@/router";
 import TrafficBarChart from '@/components/TrafficBarChart.vue'
 

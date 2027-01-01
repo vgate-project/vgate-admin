@@ -3,7 +3,7 @@ import { ref, reactive, watch, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiOrders } from '@/api/orders'
 import { useReferenceStore } from '@/stores/reference'
-import type { Plan, User, TrafficPackage, AdminCreateOrderRequest, PaymentMethodInfo } from '@/types/api'
+import type { Plan, User, TrafficPackage, AdminCreateOrderRequest, PaymentMethodInfo } from '@/types'
 import { formatPrice, formatBytes } from '@/utils/format'
 
 const props = defineProps<{ modelValue: boolean }>()

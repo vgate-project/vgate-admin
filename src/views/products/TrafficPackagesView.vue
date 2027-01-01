@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { apiTrafficPackages } from '@/api/traffic'
-import type { TrafficPackage, TrafficPackageRequest } from '@/types/api'
+import type { TrafficPackage, TrafficPackageRequest } from '@/types'
 import { formatBytes, formatPrice } from '@/utils/format'
 import QuotaInput from '@/components/QuotaInput.vue'
 import { useAuthStore } from '@/stores/auth'

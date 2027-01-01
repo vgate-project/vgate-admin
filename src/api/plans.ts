@@ -1,5 +1,5 @@
 import http from './http'
-import type { Plan, PlanRequest } from '@/types/api'
+import type { Plan, PlanRequest } from '@/types'
 
 export const apiPlans = {
   // All plans including disabled (admin view).

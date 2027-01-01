@@ -1,5 +1,5 @@
 import http from './http'
-import type { PaymentMethodInfo } from '@/types/api'
+import type { PaymentMethodInfo } from '@/types'
 
 export const apiPayment = {
   // GET /admin/payment-methods — admin view of enabled/configured channels.

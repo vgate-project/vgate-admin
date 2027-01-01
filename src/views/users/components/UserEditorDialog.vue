@@ -2,7 +2,7 @@
 import { ref, reactive, watch, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiUsers } from '@/api/users'
-import type { User, UserRequest, TrafficGrantView } from '@/types/api'
+import type { User, UserRequest, TrafficGrantView } from '@/types'
 import { formatBytes } from '@/utils/format'
 import QuotaInput from '@/components/QuotaInput.vue'
 

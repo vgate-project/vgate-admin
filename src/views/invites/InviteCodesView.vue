@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { apiInvites } from '@/api/invites'
-import type { InviteCode, InviteRequest } from '@/types/api'
+import type { InviteCode, InviteRequest } from '@/types'
 import { formatDateTime } from '@/utils/format'
 import CopyableTokenDialog from '@/components/CopyableTokenDialog.vue'
 

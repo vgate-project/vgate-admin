@@ -1,5 +1,5 @@
 import http from './http'
-import type { OverviewStats } from '@/types/api'
+import type { OverviewStats } from '@/types'
 
 export const apiStats = {
   // nodeId narrows the traffic series / 24h totals to one entry point (real

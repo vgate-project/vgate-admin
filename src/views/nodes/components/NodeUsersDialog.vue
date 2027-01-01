@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { apiNodes } from '@/api/nodes'
-import type { User } from '@/types/api'
+import type { User } from '@/types'
 import { formatDateTime } from '@/utils/format'
 
 const props = defineProps<{ modelValue: boolean; nodeId: string | null }>()

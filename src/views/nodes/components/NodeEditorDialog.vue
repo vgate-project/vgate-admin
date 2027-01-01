@@ -3,7 +3,7 @@ import { ref, reactive, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiNodes } from '@/api/nodes'
 import { useReferenceStore } from '@/stores/reference'
-import type { Node, NodeRequest, Network, Security, Flow } from '@/types/api'
+import type { Node, NodeRequest, Network, Security, Flow } from '@/types'
 import type { TLSConfig, RealityConfig, VLESS } from '@/types/wire'
 import TagListInput from '@/components/TagListInput.vue'
 import {Refresh} from "@element-plus/icons-vue";

@@ -3,7 +3,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiEmail } from '@/api/email'
 import { useReferenceStore } from '@/stores/reference'
-import type { EmailRecipients, SendEmailRequest } from '@/types/api'
+import type { EmailRecipients, SendEmailRequest } from '@/types'
 
 const sending = ref(false)
 const result = ref<{ message: string; sent: number; total: number; error?: string } | null>(null)

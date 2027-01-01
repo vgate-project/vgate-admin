@@ -1,0 +1,177 @@
+import type { CategoryDef } from './types'
+
+export const usersCat: CategoryDef = {
+  key: 'users',
+  label: 'Users',
+  hint: 'Self-service registration, password policy, invites and traffic quotas. Applied immediately after save.',
+  fields: [],
+  children: [
+    {
+      key: 'registration',
+      label: 'Registration',
+      hint: 'Controls who may create accounts and under what conditions.',
+      fields: [
+        {
+          key: 'user.register_enabled',
+          label: 'Enable Registration',
+          desc: 'When enabled, new users can create accounts via the registration page.',
+          type: 'switch',
+        },
+        {
+          key: 'user.register_require_invite',
+          label: 'Require Invite Code',
+          desc: 'When enabled, registration requires a valid invite code (public registration is invite-only).',
+          type: 'switch',
+        },
+        {
+          key: 'user.register_require_email_verify',
+          label: 'Require Email Verification',
+          desc: 'When enabled, new accounts stay inactive until the user verifies their email via the link we send.',
+          type: 'switch',
+        },
+        {
+          key: 'user.register_email_suffix_whitelist',
+          label: 'Allowed Email Domains',
+          desc: 'Restrict registration to these email domains (exact match, one domain per tag). Leave empty to allow any domain.',
+          type: 'tags',
+        },
+      ],
+    },
+    {
+      key: 'password_policy',
+      label: 'Password Policy',
+      hint: 'Enforced when an admin or user sets/changes a password.',
+      fields: [
+        {
+          key: 'password.min_length',
+          label: 'Password Min Length',
+          desc: 'Minimum length enforced when an admin or user sets/changes a password.',
+          type: 'number',
+        },
+        {
+          key: 'password.require_complexity',
+          label: 'Require Complexity',
+          desc: 'When enabled, a password must contain uppercase, lowercase, and a digit.',
+          type: 'switch',
+        },
+      ],
+    },
+    {
+      key: 'invites',
+      label: 'Invites',
+      hint: 'Default invite sponsorship quota.',
+      fields: [
+        {
+          key: 'invite.default_user_quota',
+          label: 'Default User Invite Quota',
+          desc: 'Max successful registrations each user may sponsor (0 = disabled). Users with a higher per-user max_invites override this.',
+          type: 'number',
+        },
+      ],
+    },
+    {
+      key: 'traffic',
+      label: 'Traffic',
+      hint: 'Global monthly traffic quota reset.',
+      fields: [
+        {
+          key: 'quota.reset_day',
+          label: 'Quota Reset Day',
+          desc: 'Global monthly quota reset day (1-28). Applied to users with "Monthly reset" enabled. All opted-in users reset on this day.',
+          type: 'number',
+        },
+        {
+          key: 'quota.reset_timezone',
+          label: 'Quota Reset Timezone',
+          desc: 'Timezone the reset day is evaluated in — the reset fires at 00:00 in this zone. Fixed whole-hour UTC offsets (no daylight saving), covering the full standard range.',
+          type: 'select',
+          options: [
+            { label: 'UTC-12', value: 'Etc/GMT+12' },
+            { label: 'UTC-11', value: 'Etc/GMT+11' },
+            { label: 'UTC-10', value: 'Etc/GMT+10' },
+            { label: 'UTC-9', value: 'Etc/GMT+9' },
+            { label: 'UTC-8', value: 'Etc/GMT+8' },
+            { label: 'UTC-7', value: 'Etc/GMT+7' },
+            { label: 'UTC-6', value: 'Etc/GMT+6' },
+            { label: 'UTC-5', value: 'Etc/GMT+5' },
+            { label: 'UTC-4', value: 'Etc/GMT+4' },
+            { label: 'UTC-3', value: 'Etc/GMT+3' },
+            { label: 'UTC-2', value: 'Etc/GMT+2' },
+            { label: 'UTC-1', value: 'Etc/GMT+1' },
+            { label: 'UTC+0', value: 'UTC' },
+            { label: 'UTC+1', value: 'Etc/GMT-1' },
+            { label: 'UTC+2', value: 'Etc/GMT-2' },
+            { label: 'UTC+3', value: 'Etc/GMT-3' },
+            { label: 'UTC+4', value: 'Etc/GMT-4' },
+            { label: 'UTC+5', value: 'Etc/GMT-5' },
+            { label: 'UTC+6', value: 'Etc/GMT-6' },
+            { label: 'UTC+7', value: 'Etc/GMT-7' },
+            { label: 'UTC+8', value: 'Asia/Shanghai' },
+            { label: 'UTC+9', value: 'Etc/GMT-9' },
+            { label: 'UTC+10', value: 'Etc/GMT-10' },
+            { label: 'UTC+11', value: 'Etc/GMT-11' },
+            { label: 'UTC+12', value: 'Etc/GMT-12' },
+            { label: 'UTC+13', value: 'Etc/GMT-13' },
+            { label: 'UTC+14', value: 'Etc/GMT-14' },
+          ],
+        },
+      ],
+    },
+    {
+      key: 'trial',
+      label: 'Trial',
+      hint: 'Automatic one-time free trial granted to every new user on signup.',
+      fields: [
+        {
+          key: 'user.trial_enabled',
+          label: 'Enable New-User Trial',
+          desc: 'When enabled, every newly registered user automatically receives a one-time free trial (free traffic quota + optional validity window).',
+          type: 'switch',
+        },
+        {
+          key: 'user.trial_quota_bytes',
+          label: 'Trial Traffic Quota',
+          desc: 'Free traffic granted to each new user. Pick a unit (GB/MB/KB/B); the value is stored as bytes. 0 disables the grant even when the trial is enabled.',
+          type: 'quota',
+        },
+        {
+          key: 'user.trial_duration_days',
+          label: 'Trial Duration (days)',
+          desc: 'How many days the trial stays valid. 0 = no expiry (the trial lasts until the quota is consumed).',
+          type: 'number',
+        },
+      ],
+    },
+    {
+      key: 'reminder',
+      label: 'Traffic Reminders',
+      hint: 'User-facing traffic reminders. Users pick the channel (email / Telegram) on their profile.',
+      fields: [
+        {
+          key: 'reminder.enabled',
+          label: 'Enable Reminders',
+          desc: 'Master switch for traffic reminders. When disabled, no reminders are sent regardless of the thresholds below.',
+          type: 'switch',
+        },
+        {
+          key: 'reminder.pct_threshold',
+          label: 'Usage Threshold (%)',
+          desc: 'Send a reminder when a user has used this percentage of their quota (1-100). Example: 80 sends when 80% of quota_bytes is consumed.',
+          type: 'number',
+        },
+        {
+          key: 'reminder.days_threshold',
+          label: 'Days Remaining Threshold',
+          desc: 'Send a reminder when at most this many days remain until the monthly quota reset (only for users with "Monthly reset" enabled). Example: 3 sends when 3 or fewer days are left.',
+          type: 'number',
+        },
+        {
+          key: 'reminder.cooldown_days',
+          label: 'Cooldown (days)',
+          desc: 'Minimum days between reminders sent to the same user, so a user is not notified more than once per this window (>= 1).',
+          type: 'number',
+        },
+      ],
+    },
+  ],
+}

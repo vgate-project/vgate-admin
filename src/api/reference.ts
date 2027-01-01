@@ -1,5 +1,5 @@
 import http from './http'
-import type { AdminReference } from '@/types/api'
+import type { AdminReference } from '@/types'
 
 export const apiReference = {
   // GET /admin/reference — static lookup lists reused across admin views and

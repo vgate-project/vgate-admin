@@ -1,5 +1,5 @@
 import http from './http'
-import type { Node, NodeWithToken, NodeRequest, RealityKeyResponse, User, Page } from '@/types/api'
+import type { Node, NodeWithToken, NodeRequest, RealityKeyResponse, User, Page } from '@/types'
 
 export const apiNodes = {
   list: (page = 1, pageSize = 20, type: 'all' | 'real' | 'virtual' = 'all') =>

@@ -1,5 +1,5 @@
 import http from './http'
-import type { InviteCode, InviteRequest, InviteStatus, Page } from '@/types/api'
+import type { InviteCode, InviteRequest, InviteStatus, Page } from '@/types'
 
 // Admin-side invite management (no quota; mint / list / delete any code).
 export const apiInvites = {

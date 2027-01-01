@@ -3,7 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiUsers } from '@/api/users'
 import { useReferenceStore } from '@/stores/reference'
-import type { Node } from '@/types/api'
+import type { Node } from '@/types'
 
 const props = defineProps<{ modelValue: boolean; userId: string | null }>()
 const emit = defineEmits<{ 'update:modelValue': [boolean]; saved: [] }>()

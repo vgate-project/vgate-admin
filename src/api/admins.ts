@@ -1,5 +1,5 @@
 import http from './http'
-import type { Admin, Page } from '@/types/api'
+import type { Admin, Page } from '@/types'
 
 export const apiAdmins = {
   list: (page = 1, pageSize = 20) =>

@@ -2,7 +2,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { apiAnnouncements } from '@/api/announcements'
-import type { Announcement, AnnouncementRequest } from '@/types/api'
+import type { Announcement, AnnouncementRequest } from '@/types'
 import { formatDateTime } from '@/utils/format'
 
 const items = ref<Announcement[]>([])

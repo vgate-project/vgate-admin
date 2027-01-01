@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { apiReference } from '@/api/reference'
-import type { User, Node, Plan, TrafficPackage, PaymentMethodInfo } from '@/types/api'
+import type { User, Node, Plan, TrafficPackage, PaymentMethodInfo } from '@/types'
 
 // Caches the static admin lookup lists (users, nodes, plans, traffic packages,
 // payment methods) app-wide. Instead of each view/dialog re-fetching these on

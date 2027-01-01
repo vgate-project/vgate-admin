@@ -4,7 +4,7 @@ import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiTickets } from '@/api/tickets'
 import { useTicketStore } from '@/stores/ticket'
-import type { Ticket, TicketDetail, TicketStatus, TicketPriority } from '@/types/api'
+import type { Ticket, TicketDetail, TicketStatus, TicketPriority } from '@/types'
 import { formatDateTime } from '@/utils/format'
 
 const ticketStore = useTicketStore()

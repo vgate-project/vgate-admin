@@ -2,7 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { apiPlans } from '@/api/plans'
-import type { Plan } from '@/types/api'
+import type { Plan } from '@/types'
 import { formatBytes, formatPrice } from '@/utils/format'
 import PlanEditorDialog from './PlanEditorDialog.vue'
 import {Plus} from "@element-plus/icons-vue";

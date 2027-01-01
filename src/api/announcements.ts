@@ -1,5 +1,5 @@
 import http from './http'
-import type { Announcement, AnnouncementRequest, Page } from '@/types/api'
+import type { Announcement, AnnouncementRequest, Page } from '@/types'
 
 // Admin-side announcement CRUD.
 export const apiAnnouncements = {

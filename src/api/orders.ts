@@ -1,5 +1,5 @@
 import http from './http'
-import type { Order, OrderStatus, Page, AdminCreateOrderRequest, CreateOrderResponse } from '@/types/api'
+import type { Order, OrderStatus, Page, AdminCreateOrderRequest, CreateOrderResponse } from '@/types'
 
 export interface OrderListParams {
   search?: string

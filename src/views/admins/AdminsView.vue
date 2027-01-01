@@ -3,7 +3,7 @@ import { ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { apiAdmins } from '@/api/admins'
 import { useAuthStore } from '@/stores/auth'
-import type { Admin } from '@/types/api'
+import type { Admin } from '@/types'
 import { formatDateTime } from '@/utils/format'
 
 const auth = useAuthStore()

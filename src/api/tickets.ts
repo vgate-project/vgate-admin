@@ -1,5 +1,5 @@
 import http from './http'
-import type { Ticket, TicketDetail, Page, TicketStatus, TicketPriority } from '@/types/api'
+import type { Ticket, TicketDetail, Page, TicketStatus, TicketPriority } from '@/types'
 
 // Admin-side ticket operations: list all tickets, view a thread, reply as an
 // admin (notifies the user), and change status.

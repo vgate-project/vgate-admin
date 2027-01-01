@@ -1,5 +1,5 @@
 import http from './http'
-import type { User, UserWithSubToken, UserRequest, Node, Page } from '@/types/api'
+import type { User, UserWithSubToken, UserRequest, Node, Page } from '@/types'
 
 export interface UserListParams {
   search?: string

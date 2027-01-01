@@ -1,5 +1,5 @@
 import http from './http'
-import type { SendEmailRequest } from '@/types/api'
+import type { SendEmailRequest } from '@/types'
 
 export interface SendEmailResult {
   message: string

@@ -2,7 +2,7 @@
 import { ref, reactive, watch, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { apiPlans } from '@/api/plans'
-import type { Plan, PlanPrice, PlanRequest } from '@/types/api'
+import type { Plan, PlanPrice, PlanRequest } from '@/types'
 import { formatBytes, formatPrice } from '@/utils/format'
 import QuotaInput from '@/components/QuotaInput.vue'
 

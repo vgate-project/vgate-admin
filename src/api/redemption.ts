@@ -1,5 +1,5 @@
 import http from './http'
-import type { RedemptionCode, GenerateRedemptionRequest, RedemptionRecord, Page } from '@/types/api'
+import type { RedemptionCode, GenerateRedemptionRequest, RedemptionRecord, Page } from '@/types'
 
 // Admin-side redemption code management (batch-generate / list / delete / records).
 export const apiRedemption = {

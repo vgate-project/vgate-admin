@@ -1,6 +1,6 @@
 import http from './http'
 import type { TrafficAggregateRow, TrafficRecord, TrafficStats } from '@/types/wire'
-import type { Page, TrafficPackage, TrafficPackageRequest } from '@/types/api'
+import type { Page, TrafficPackage, TrafficPackageRequest } from '@/types'
 
 // range is a local [start of day, end of day] pair; sent as RFC3339 bounds
 // (from inclusive, to exclusive on the hour bucket — the +1h nudge keeps
