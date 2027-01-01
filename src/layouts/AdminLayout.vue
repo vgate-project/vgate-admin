@@ -8,6 +8,7 @@ import { useAppStore } from '@/stores/app'
 import { useTicketStore } from '@/stores/ticket'
 import TicketDot from '@/components/TicketDot.vue'
 import {
+  Clock,
   Connection,
   ChatDotRound,
   ChatLineRound,
@@ -139,6 +140,10 @@ onBeforeUnmount(() => narrowScreen.removeEventListener('change', resizeNavigatio
             <el-menu-item index="/tickets">
               <el-icon><ChatLineRound /></el-icon>
               <template #title>Tickets<TicketDot /></template>
+            </el-menu-item>
+            <el-menu-item v-if="auth.isSuperAdmin" index="/jobs">
+              <el-icon><Clock /></el-icon>
+              <template #title>Scheduled Jobs</template>
             </el-menu-item>
             <el-menu-item v-if="auth.isSuperAdmin" index="/system-config">
               <el-icon><Setting /></el-icon>

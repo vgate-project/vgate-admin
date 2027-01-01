@@ -89,6 +89,9 @@ to the backend without CORS issues during local development.
 - **Traffic**: inspect per-user and per-node usage and stats. Traffic is reported per entry
   point, so rows appear under each virtual child whose Reality short ID the client connected
   with (labeled `· virtual`), not only under the real node.
+- **Scheduled Jobs** (super admins only) shows seven Manager jobs, last and next run,
+  duration and recent history. Run or retry jobs from this page. The monthly check only
+  resets overdue quotas. Times use the browser timezone. Schedules use the Manager quota timezone.
 - **System config**: tune hot-reloadable settings via `PUT /api/v1/admin/system-config`, including
   JWT TTLs, log level/format, CORS origins, timeouts, **Captcha / Cloudflare Turnstile**,
   registration modes (open / invite-gated / email-suffix allowlist), password policy, **trial
